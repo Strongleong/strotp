@@ -178,30 +178,6 @@ uint32_t hotp(const byte *secret, size_t secret_len, uint64_t counter, size_t di
                 | (hmac_hash[offset + 2] & 0xFF) <<  8
                 | (hmac_hash[offset + 3] & 0xFF) <<  0;
 
-#if 1
-  uint32_t code_p = code;
-  if (is_little_endian()) {
-    reverse_endiannes((byte *) &code_p, sizeof(code_p));
-  }
-  printf("hmac_hash: ");
-  print_hex(hmac_hash, hash_len);
-  printf("\n");
-  printf("trunc h:   ");
-  for (int j = 0; j < offset; j++) {
-    printf("   ");
-  }
-  print_hex((byte *) &code_p, sizeof(code_p));
-  printf(" (%u)\n", code);
-  uint32_t res = code % pow10[digits];
-  printf("res h:     ");
-  for (int j = 0; j < offset; j++) {
-    printf("   ");
-  }
-  print_hex((byte *) &res, sizeof(res));
-    printf("\n");
-  return res;
-#endif
-
   return code % pow10[digits];
 }
 
