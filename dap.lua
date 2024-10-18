@@ -10,12 +10,15 @@ dap.adapters.codelldb = {
   }
 }
 
+local cwd = vim.fn.getcwd();
+
 dap.configurations.cpp = {
   {
     name = "Launch file",
     type = "codelldb",
     request = "launch",
-    program = vim.fn.getcwd() .. '/toptc',
+    initCommands = { 'platform shell -- ' .. cwd .. '/build.sh -d' },
+    program = cwd .. '/out/test',
     cwd = '${workspaceFolder}',
     stopOnEntry = false,
   },
