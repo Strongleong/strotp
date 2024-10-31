@@ -5,10 +5,6 @@
 extern "C" {
 # endif
 
-#include <assert.h>
-#include <stdio.h>
-#include <time.h>
-
 #include <bits/stdint-uintn.h>
 #include <sys/types.h>
 
@@ -75,6 +71,7 @@ typedef struct TotpConfig {
   uint8_t period;
   uint8_t digits;
   time_t  time;
+  time_t  time_start;
   HashAlg hash_alg;
 } TotpConfig;
 
@@ -100,6 +97,8 @@ extern "C" {
 # endif
 
 #include <string.h>
+#include <time.h>
+#include <assert.h>
 
 // Lookup tables
 
@@ -160,17 +159,6 @@ static byte *rightpad(byte *data, size_t data_len, size_t target_len, byte padd)
   memset(data + data_len, padd, target_len - data_len);
   return data;
 }
-
-/* static uint32_t print_hex(const byte *data, size_t data_len) { */
-/*   uint32_t res = 0; */
-/**/
-/*   for (size_t i = 0; i < data_len - 1; i++) { */
-/*     res += printf("%02X:", data[i]); */
-/*   } */
-/**/
-/*   res += printf("%02X", data[data_len - 1]); */
-/*   return res; */
-/* } */
 
 static bool is_little_endian(void) {
   volatile uint32_t i=0x01234567;
@@ -259,7 +247,7 @@ size_t totp_custom(TotpConfig *config) {
   return hotp(
     (const byte *)config->secret,
     strlen(config->secret),
-    config->time / config->period,
+    (config->time - config->time_start) / config->period,
     config->digits,
     config->hash_alg
   );
@@ -267,17 +255,18 @@ size_t totp_custom(TotpConfig *config) {
 
 size_t totp(const char *secret) {
   TotpConfig config = {
-    .secret   = secret,
-    .period   = TOTP_DEFAULT_PERIOD,
-    .digits   = TOTP_DEFAULT_DIGITS,
-    .hash_alg = TOTP_DEFAULT_HASH,
+    .secret     = secret,
+    .period     = TOTP_DEFAULT_PERIOD,
+    .digits     = TOTP_DEFAULT_DIGITS,
+    .hash_alg   = TOTP_DEFAULT_HASH,
+    .time       = time(NULL),
+    .time_start = 0,
   };
-
-  time(&config.time);
   return totp_custom(&config);
 }
 
 # ifdef  __cplusplus
 }
 # endif
+
 #endif // STROTP_IMPLEMENTATION
