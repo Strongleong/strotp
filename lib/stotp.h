@@ -1,5 +1,42 @@
+/*
+ * Strotp v1.0.0 - OPT generation and checking library
+ *
+ * Usage:
+ *   #define STROTP_IMPLEMENTATION
+ *   #include "strotp.h"
+ *
+ *   size_t t = 0; // Your TOTP code
+ *   t = totp("secret-key");
+ *   // or
+ *   t = totp_custom((TotpConfig){
+ *     .secet = "secret-key",
+ *     .period = 30,
+ *     .digits = 6,
+ *     .hash_alg = HASH_ALG_SHA1,
+ *   });
+ *   printf("totp: %06zu\n", t);
+ *
+ *
+ * Author: Nikita (Strongleong) Chulkov
+ * License: MIT
+ */
+
 #ifndef STROTP_H
 #define STROTP_H
+
+#ifndef STROTP_DEF
+  #define STROTP_DEF extern
+#endif
+
+// Versioning macros
+#define STROTP_VERSION_MAJOR         1
+#define STROTP_VERSION_MINOR         0
+#define STROTP_VERSION_RELEASE       0
+#define STROTP_VERSION_NUMBER        (STROTP_VERSION_MAJOR * 100 * 100 + STROTP_VERSION_MINOR * 100 + STROTP_VERSION_RELEASE)
+#define STROTP_VERSION_FULL          STROTP_VERSION_MAJOR.STROTP_VERSION_MINOR.STROTP_VERSION_RELEASE
+#define STROTP_QUOTE(str)            #str
+#define STROTP_EXPAND_AND_QUOTE(str) STROTP_QUOTE(str)
+#define STROTP_VERSION_STRING        STROTP_EXPAND_AND_QUOTE(STROTP_VERSION_FULL)
 
 # ifdef  __cplusplus
 extern "C" {
@@ -8,22 +45,32 @@ extern "C" {
 #include <bits/stdint-uintn.h>
 #include <sys/types.h>
 
-#include <openssl/sha.h>
+#ifndef STROTP_NO_OPENSSL
+  #include <openssl/sha.h>
+#endif
+
+#ifndef STROTP_NO_STD
+  #include <time.h>
+  
+  #ifndef STROTP_FN_TIME
+    #define STROTP_FN_TIME time
+  #endif
+#endif
+
 
 // Default config values
 
 #ifndef TOTP_DEFAULT_PERIOD
   #define TOTP_DEFAULT_PERIOD 30
-#endif // TOTP_DEFAULT_PERIOD
+#endif
 
 #ifndef TOTP_DEFAULT_DIGITS
   #define TOTP_DEFAULT_DIGITS 6
-#endif // TOTP_DEFAULT_DIGITS
+#endif
 
 #ifndef TOTP_DEFAULT_HASH
   #define TOTP_DEFAULT_HASH   HASH_ALG_SHA1
-#endif // TOTP_DEFAULT_DIGITS
-
+#endif
 
 // Hash functions
 
@@ -47,12 +94,9 @@ extern "C" {
   #define STROTP_FN_SHA512 SHA512
 #endif
 
-
-
 #ifndef bool
   #define bool _Bool
 #endif
-
 
 typedef unsigned char byte;
 typedef byte *HashFn(const byte *data, size_t data_len, byte *hash);
@@ -70,18 +114,15 @@ typedef struct TotpConfig {
   const char *secret;
   uint8_t period;
   uint8_t digits;
-  time_t  time;
-  time_t  time_start;
   HashAlg hash_alg;
 } TotpConfig;
 
+STROTP_DEF size_t totp(const char *secret);
+STROTP_DEF size_t totp_custom(TotpConfig *config);
 
-size_t totp(const char *secret);
-size_t totp_custom(TotpConfig *config);
+STROTP_DEF uint32_t hotp(const byte *secret, size_t secret_len, uint64_t counter, size_t digits, HashAlg hash_alg);
 
-uint32_t hotp(const byte *secret, size_t secret_len, uint64_t counter, size_t digits, HashAlg hash_alg);
-
-byte *hmac(const byte *secret, size_t secret_len, const byte *message, size_t message_len, byte *output, HashAlg hash_alg);
+STROTP_DEF byte *hmac(const byte *secret, size_t secret_len, const byte *message, size_t message_len, byte *output, HashAlg hash_alg);
 
 # ifdef  __cplusplus
 }
@@ -97,7 +138,6 @@ extern "C" {
 # endif
 
 #include <string.h>
-#include <time.h>
 #include <assert.h>
 
 // Lookup tables
@@ -247,7 +287,7 @@ size_t totp_custom(TotpConfig *config) {
   return hotp(
     (const byte *)config->secret,
     strlen(config->secret),
-    (config->time - config->time_start) / config->period,
+    STROTP_FN_TIME(NULL) / config->period,
     config->digits,
     config->hash_alg
   );
@@ -259,8 +299,6 @@ size_t totp(const char *secret) {
     .period     = TOTP_DEFAULT_PERIOD,
     .digits     = TOTP_DEFAULT_DIGITS,
     .hash_alg   = TOTP_DEFAULT_HASH,
-    .time       = time(NULL),
-    .time_start = 0,
   };
   return totp_custom(&config);
 }
