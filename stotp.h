@@ -1,5 +1,5 @@
 /*
- * Strotp v1.0.0 - OPT generation and checking library
+ * Strotp v1.0.0 - OPT generation library
  *
  * Usage:
  *   #define STROTP_IMPLEMENTATION
