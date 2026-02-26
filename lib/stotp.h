@@ -5,7 +5,9 @@
  *   #define STROTP_IMPLEMENTATION
  *   #include "strotp.h"
  *
- *   size_t t = 0; // Your TOTP code
+ *   size_t t = 0; // Your OTP code
+ *
+ *   // You can get timed TOTP code like this:
  *   t = totp("secret-key");
  *   // or
  *   t = totp_custom((TotpConfig){
@@ -14,7 +16,34 @@
  *     .digits = 6,
  *     .hash_alg = HASH_ALG_SHA1,
  *   });
+ *
  *   printf("totp: %06zu\n", t);
+ *
+ *   // OR you can get HOTP code:
+ *
+ *   byte *secret = (byte *)"VLEW5WZ626ZGWVD5";
+ *   size_t secret_len = strlen((char *)secret);
+ *   uint64_t counter = 10;
+ *   uint8_t digits = 6;
+ *   t = hotp(secret, secret_len, counter, digits, HASH_ALG_SHA1);
+ *
+ *   printf("hotp: %06zu\n", t);
+ *
+ *   // Additionally HMAC generator is available for you:
+ *
+ *   byte *msg = (byte *)"The quick brown fox jumps over the lazy dog";
+ *   size_t msg_len = strlen((char *)msg);
+ *   byte *secret = (byte *)"key";
+ *   size_t secret_len = strlen((char *)secret);
+ *   size_t mac_len = hash_get_hash_size(HASH_ALG_SHA1);
+ *   byte mac[mac_len];
+ *   hmac(secret, secret_len, msg, msg_len, mac, HASH_ALG_SHA1);
+ *
+ *   for (size_t i = 0; i < mac_len; i++) {
+ *     printf("\\x%02X", mac[i]);
+ *   }
+
+ *   printf("\n");
  *
  *
  * Author: Nikita (Strongleong) Chulkov
