@@ -1,6 +1,14 @@
 #include <stdint.h>
 #include <stdio.h>
 #include <time.h>
+
+time_t test_time;
+
+time_t get_test_time(time_t *tloc) {
+  return test_time;
+}
+
+#define STROTP_FN_TIME get_test_time
 #define STROTP_IMPLEMENTATION
 #include <stotp.h>
 
@@ -321,13 +329,12 @@ void test_totp_rfc6238(void) {
   char *secret_sha512 = "1234567890123456789012345678901234567890123456789012345678901234";
 
   const int period = 30;
-  time_t time = 59;
+  test_time = 59;
   size_t expected = 94287082;
 
   TotpConfig config = {
       .secret = secret_sha1,
       .period = period,
-      .time = time,
       .digits = 8,
       .hash_alg = HASH_ALG_SHA1,
   };
@@ -356,7 +363,7 @@ void test_totp_rfc6238(void) {
   assert(token == expected && " failed");
   printf("succeeded\n");
 
-  config.time = 1111111109;
+  test_time = 1111111109;
 
   config.hash_alg = HASH_ALG_SHA1;
   expected = 7081804;
@@ -385,7 +392,7 @@ void test_totp_rfc6238(void) {
   assert(token == expected && " failed");
   printf("succeeded\n");
 
-  config.time = 1111111111;
+  test_time = 1111111111;
 
   config.hash_alg = HASH_ALG_SHA1;
   expected = 14050471;
@@ -414,7 +421,7 @@ void test_totp_rfc6238(void) {
   assert(token == expected && " failed");
   printf("succeeded\n");
 
-  config.time = 1234567890;
+  test_time = 1234567890;
 
   config.hash_alg = HASH_ALG_SHA1;
   expected = 89005924;
@@ -443,7 +450,7 @@ void test_totp_rfc6238(void) {
   assert(token == expected && " failed");
   printf("succeeded\n");
 
-  config.time = 2000000000;
+  test_time = 2000000000;
 
   config.hash_alg = HASH_ALG_SHA1;
   expected = 69279037;
@@ -472,7 +479,7 @@ void test_totp_rfc6238(void) {
   assert(token == expected && " failed");
   printf("succeeded\n");
 
-  config.time = 20000000000;
+  test_time = 20000000000;
 
   config.hash_alg = HASH_ALG_SHA1;
   expected = 65353130;
