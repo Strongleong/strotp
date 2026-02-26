@@ -5,6 +5,7 @@
 time_t test_time;
 
 time_t get_test_time(time_t *tloc) {
+  (void) tloc;
   return test_time;
 }
 
