@@ -1,7 +1,7 @@
 #!/bin/bash
 
 CFLAGS="-Wall -Wextra -std=c99 -pedantic"
-CLIBS="-I./lib/ -lssl -lcrypto"
+CLIBS="-I. -lssl -lcrypto"
 CDEBUG="-ggdb -fsanitize=address -fno-omit-frame-pointer"
 CC="clang"
 OUTDIR="./out"
@@ -50,11 +50,9 @@ if [ ! -d "$OUTDIR" ]; then
   mkdir -p "$OUTDIR";
 fi
 
-sources=$(find ./src -name '*.c')
-
 if $VERBOSE; then
   set -x
 fi
 
-$CC $CFLAGS -o "$OUTDIR/strotp" $sources $CLIBS
-$CC $CFLAGS -o "$OUTDIR/test" ./test/test.c $CLIBS
+$CC $CFLAGS -o "$OUTDIR/strotp" ./strotp.c $CLIBS
+$CC $CFLAGS -o "$OUTDIR/test" ./test.c $CLIBS
