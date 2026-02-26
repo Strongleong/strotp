@@ -1,7 +1,7 @@
-#!/bin/sh
+#!/bin/bash
 
 CFLAGS="-Wall -Wextra -std=c99 -pedantic"
-CLIBS="-I./lib/ -lmd -lcrypto"
+CLIBS="-I./lib/ -lssl -lcrypto"
 CDEBUG="-ggdb -fsanitize=address -fno-omit-frame-pointer"
 CC="clang"
 OUTDIR="./out"
@@ -56,5 +56,5 @@ if $VERBOSE; then
   set -x
 fi
 
-$CC $CFLAGS $CLIBS -o "$OUTDIR/strotp" $sources
-$CC $CFLAGS $CLIBS -o "$OUTDIR/test" ./test/test.c
+$CC $CFLAGS -o "$OUTDIR/strotp" $sources $CLIBS
+$CC $CFLAGS -o "$OUTDIR/test" ./test/test.c $CLIBS
