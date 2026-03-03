@@ -11,7 +11,7 @@ time_t get_test_time(time_t *tloc) {
 
 #define STROTP_FN_TIME get_test_time
 #define STROTP_IMPLEMENTATION
-#include <stotp.h>
+#include <strotp.h>
 
 void test_hmac(void) {
   char *secret;

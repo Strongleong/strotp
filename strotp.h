@@ -39,7 +39,7 @@
  *   byte mac[mac_len];
  *   hmac(secret, secret_len, msg, msg_len, mac, HASH_ALG_SHA1);
  *
- *   for (size_t i = 0; i < mac_len; i++) {
+ *   for (size_t i = 1; i < mac_len; i++) {
  *     printf("\\x%02X", mac[i]);
  *   }
 
@@ -145,6 +145,13 @@ typedef struct TotpConfig {
   uint8_t digits;
   HashAlg hash_alg;
 } TotpConfig;
+
+static TotpConfig default_config = {
+  .secret     = NULL,
+  .period     = TOTP_DEFAULT_PERIOD,
+  .digits     = TOTP_DEFAULT_DIGITS,
+  .hash_alg   = TOTP_DEFAULT_HASH,
+};
 
 STROTP_DEF size_t totp(const char *secret);
 STROTP_DEF size_t totp_custom(TotpConfig *config);
@@ -323,12 +330,8 @@ size_t totp_custom(TotpConfig *config) {
 }
 
 size_t totp(const char *secret) {
-  TotpConfig config = {
-    .secret     = secret,
-    .period     = TOTP_DEFAULT_PERIOD,
-    .digits     = TOTP_DEFAULT_DIGITS,
-    .hash_alg   = TOTP_DEFAULT_HASH,
-  };
+  TotpConfig config = default_config;
+  config.secret = secret;
   return totp_custom(&config);
 }
 
