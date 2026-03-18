@@ -80,7 +80,7 @@ extern "C" {
 
 #ifndef STROTP_NO_STD
   #include <time.h>
-  
+
   #ifndef STROTP_FN_TIME
     #define STROTP_FN_TIME time
   #endif
