@@ -6,13 +6,13 @@
 #include <strotp.h>
 
 #define BASED_IMPLEMENTATION
-#include "./thirdparty/based.h"
+#include "./libs/based.h"
 
 #define OPTLY_LOG_BACKEND(level, ...) do { fprintf(stderr, #level ": " __VA_ARGS__); fprintf(stderr, "\n"); } while (0)
 #define OPTLY_GEN_HELP_FLAG
 #define OPTLY_GEN_HELP_COMMAND
 #define OPTLY_IMPLEMENTATION
-#include "./thirdparty/optly.h"
+#include "./libs/optly.h"
 
 OptlyCommand cmd = optly_command(
   NULL,

@@ -4,9 +4,18 @@ Strongleongs own OTP (TOTP/HOTP) header-only library (in `C`)
 
 ## How to build tests
 
-```console
-./build.sh && ./out/test
+Strotp uses build system [build.c](https://github.com/Strongleong/build.c)
+
+Compile it once, then use the binary:
+
+``` bash
+cc build.c -o build
+
+./build && ./out/test
 ```
+
+Run `./build help` for more info.
+
 
 ## Note to any developer who want to write they own OTP generator
 
