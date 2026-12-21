@@ -14,7 +14,7 @@ cc build.c -o build
 ./build && ./out/test
 ```
 
-Run `./build help` for more info.
+Run `./build --help` for more info.
 
 
 ## Note to any developer who want to write they own OTP generator
