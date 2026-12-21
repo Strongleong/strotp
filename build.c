@@ -125,7 +125,7 @@
 static const char *const build_gcc_clang_common_flags[]  = {"-Wall", "-Wextra", NULL};
 static const char *const build_gcc_clang_release_flags[] = {"-O3", NULL};
 static const char *const build_gcc_clang_debug_flags[]   = {"-O0", "-g3", NULL};
-static const char *const build_gcc_clang_include_flags[] = {"-I.", "-I./libs", "-lssl", "-lcrypto", NULL};
+static const char *const build_gcc_clang_include_flags[] = {"-I.", "-I./libs", NULL};
 
 static const char *const build_msvc_common_flags[]  = {"/nologo", "/W4", NULL};
 static const char *const build_msvc_release_flags[] = {"/O2", NULL};
@@ -4031,8 +4031,8 @@ int main(int argc, char **argv) {
 
   bool ok = true;
 
-  ok &= build_file(&options, "strotp.c");
-  ok &= build_file(&options, "test.c");
+  ok &= build_file(&options, "strotp.c", .flags = (const char *const[]){"-lssl", "-lcrypto", NULL});
+  ok &= build_file(&options, "test.c", .flags = (const char *const[]){"-lssl", "-lcrypto", NULL});
 
   if (ok) {
     /* CHANGEME: add project-specific steps after a successful build. */
