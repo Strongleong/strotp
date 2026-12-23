@@ -2,20 +2,24 @@
 
 Strongleongs own OTP (TOTP/HOTP) header-only library (in `C`)
 
-## How to build tests
+## Table of Contents
 
-Strotp uses build system [build.c](https://github.com/Strongleong/build.c)
+- [Build and test](#build-and-test)
+- [Note to any developer who want to write they own OTP generator](#note-to-any-developer-who-want-to-write-they-own-otp-generator)
+- [Related projects](#related-projects)
 
-Compile it once, then use the binary:
+## Build and test
 
-``` bash
-cc build.c -o build
+strotp uses [build.c](https://github.com/Strongleong/build.c).
 
-./build && ./out/test
+```console
+cc -o build build.c
+./build --help
 ```
 
-Run `./build --help` for more info.
+The CLI uses [Based](https://github.com/Strongleong/Based) to decode Base32 secrets and [Optly](https://github.com/Strongleong/Optly) to parse arguments.
 
+Install the OpenSSL development headers and libraries. Run `./build` to compile the CLI and tests, then `./build test` to run the vectors with [Strum](https://github.com/Strongleong/Strum).
 
 ## Note to any developer who want to write they own OTP generator
 
@@ -39,3 +43,9 @@ Use those secrets keys against given test vectors for `SHA256` ans `SHA512` algo
 ```
 1234567890123456789012345678901234567890123456789012345678901234
 ```
+
+## Related projects
+
+- [Based](https://github.com/Strongleong/Based) — Base16, Base32 and Base64 codecs.
+- [Optly](https://github.com/Strongleong/Optly) — Command-line argument parsing in C.
+- [Strum](https://github.com/Strongleong/Strum) — Run command-line tests from `.tspec` files.
