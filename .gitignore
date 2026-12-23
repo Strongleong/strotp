@@ -3,3 +3,4 @@ compile_commands.json
 out
 tags
 build
+**/.side_effects/
