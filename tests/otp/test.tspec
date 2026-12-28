@@ -1,0 +1,559 @@
+:version 2
+
+:test compile
+:command run
+:blob executable 2
+cc
+:blob args 84
+-std=c99 -Wall -Wextra -Werror -pedantic -I../.. otp.c -o .side_effects/otp -lcrypto
+:int return 0
+
+:test hmac_sha1_key_16_bytes
+:command run
+:blob executable 17
+.side_effects/otp
+:blob args 41
+hmac sha1 VLEW5WZ626ZGWVD5 "Hello World!"
+:blob stdout 41
+e9a49af575c728c5409bce56dc2317629f819a13
+
+:int return 0
+
+:test hmac_sha256_key_16_bytes
+:command run
+:blob executable 17
+.side_effects/otp
+:blob args 43
+hmac sha256 VLEW5WZ626ZGWVD5 "Hello World!"
+:blob stdout 65
+3d546b5e275e8e07420342d6bd7fc2b01929db40d8e1063b66fa32b8fca1b099
+
+:int return 0
+
+:test hmac_sha512_key_16_bytes
+:command run
+:blob executable 17
+.side_effects/otp
+:blob args 43
+hmac sha512 VLEW5WZ626ZGWVD5 "Hello World!"
+:blob stdout 129
+53fab055e45b4e58f4bb8775db8c5167daf3633ae5281674d3e11198c3cc84c5b69cac5acacf31da083851a93dfc437544d7c320e02a5f1b196d4b24ceeb6371
+
+:int return 0
+
+:test hmac_sha1_key_112_bytes
+:command run
+:blob executable 17
+.side_effects/otp
+:blob args 137
+hmac sha1 VLEW5WZ626ZGWVD5VLEW5WZ626ZGWVD5VLEW5WZ626ZGWVD5VLEW5WZ626ZGWVD5VLEW5WZ626ZGWVD5VLEW5WZ626ZGWVD5VLEW5WZ626ZGWVD5 "Hello World!"
+:blob stdout 41
+805e64d7efc71ed5016890116f19523fde2d1a56
+
+:int return 0
+
+:test hmac_sha1_key_64_bytes
+:command run
+:blob executable 17
+.side_effects/otp
+:blob args 89
+hmac sha1 VLEW5WZ626ZGWVD5VLEW5WZ626ZGWVD5VLEW5WZ626ZGWVD5VLEW5WZ626ZGWVDV "Hello World!"
+:blob stdout 41
+0543e081381cdb99827739619ee3d5e45de750f4
+
+:int return 0
+
+:test hmac_sha1_quick_brown_fox
+:command run
+:blob executable 17
+.side_effects/otp
+:blob args 59
+hmac sha1 key "The quick brown fox jumps over the lazy dog"
+:blob stdout 41
+de7c9b85b8b78aa6bc8a7a36f70a90701c9db4d9
+
+:int return 0
+
+:test hmac_sha256_quick_brown_fox
+:command run
+:blob executable 17
+.side_effects/otp
+:blob args 61
+hmac sha256 key "The quick brown fox jumps over the lazy dog"
+:blob stdout 65
+f7bc83f430538424b13298e6aa6fb143ef4d59a14946175997479dbc2d1a3cd8
+
+:int return 0
+
+:test hmac_sha512_quick_brown_fox
+:command run
+:blob executable 17
+.side_effects/otp
+:blob args 61
+hmac sha512 key "The quick brown fox jumps over the lazy dog"
+:blob stdout 129
+b42af09057bac1e2d41708e48a902e09b5ff7f12ab428a4fe86653c73dd248fb82f948a549f7b791a5b41915ee4d1ec3935357e4e2317250d0372afa2ebeeb3a
+
+:int return 0
+
+:test rfc4226_hmac_counter_0
+:command run
+:blob executable 17
+.side_effects/otp
+:blob args 40
+hmac-counter sha1 12345678901234567890 0
+:blob stdout 41
+cc93cf18508d94934c64b65d8ba7667fb7cde4b0
+
+:int return 0
+
+:test rfc4226_hmac_counter_1
+:command run
+:blob executable 17
+.side_effects/otp
+:blob args 40
+hmac-counter sha1 12345678901234567890 1
+:blob stdout 41
+75a48a19d4cbe100644e8ac1397eea747a2d33ab
+
+:int return 0
+
+:test rfc4226_hmac_counter_2
+:command run
+:blob executable 17
+.side_effects/otp
+:blob args 40
+hmac-counter sha1 12345678901234567890 2
+:blob stdout 41
+0bacb7fa082fef30782211938bc1c5e70416ff44
+
+:int return 0
+
+:test rfc4226_hmac_counter_3
+:command run
+:blob executable 17
+.side_effects/otp
+:blob args 40
+hmac-counter sha1 12345678901234567890 3
+:blob stdout 41
+66c28227d03a2d5529262ff016a1e6ef76557ece
+
+:int return 0
+
+:test rfc4226_hmac_counter_4
+:command run
+:blob executable 17
+.side_effects/otp
+:blob args 40
+hmac-counter sha1 12345678901234567890 4
+:blob stdout 41
+a904c900a64b35909874b33e61c5938a8e15ed1c
+
+:int return 0
+
+:test rfc4226_hmac_counter_5
+:command run
+:blob executable 17
+.side_effects/otp
+:blob args 40
+hmac-counter sha1 12345678901234567890 5
+:blob stdout 41
+a37e783d7b7233c083d4f62926c7a25f238d0316
+
+:int return 0
+
+:test rfc4226_hmac_counter_6
+:command run
+:blob executable 17
+.side_effects/otp
+:blob args 40
+hmac-counter sha1 12345678901234567890 6
+:blob stdout 41
+bc9cd28561042c83f219324d3c607256c03272ae
+
+:int return 0
+
+:test rfc4226_hmac_counter_7
+:command run
+:blob executable 17
+.side_effects/otp
+:blob args 40
+hmac-counter sha1 12345678901234567890 7
+:blob stdout 41
+a4fb960c0bc06e1eabb804e5b397cdc4b45596fa
+
+:int return 0
+
+:test rfc4226_hmac_counter_8
+:command run
+:blob executable 17
+.side_effects/otp
+:blob args 40
+hmac-counter sha1 12345678901234567890 8
+:blob stdout 41
+1b3c89f65e6c9e883012052823443f048b4332db
+
+:int return 0
+
+:test rfc4226_hmac_counter_9
+:command run
+:blob executable 17
+.side_effects/otp
+:blob args 40
+hmac-counter sha1 12345678901234567890 9
+:blob stdout 41
+1637409809a679dc698207310c8c7fc07290d9e5
+
+:int return 0
+
+:test hotp_sha1_counter_10
+:command run
+:blob executable 17
+.side_effects/otp
+:blob args 29
+hotp sha1 VLEW5WZ626ZGWVD5 10
+:blob stdout 7
+315388
+
+:int return 0
+
+:test hotp_sha1_counter_5
+:command run
+:blob executable 17
+.side_effects/otp
+:blob args 28
+hotp sha1 VLEW5WZ626ZGWVD5 5
+:blob stdout 7
+619013
+
+:int return 0
+
+:test hotp_sha256_counter_5
+:command run
+:blob executable 17
+.side_effects/otp
+:blob args 30
+hotp sha256 VLEW5WZ626ZGWVD5 5
+:blob stdout 7
+220908
+
+:int return 0
+
+:test hotp_sha512_counter_5
+:command run
+:blob executable 17
+.side_effects/otp
+:blob args 30
+hotp sha512 VLEW5WZ626ZGWVD5 5
+:blob stdout 7
+766600
+
+:int return 0
+
+:test rfc4226_hotp_counter_0
+:command run
+:blob executable 17
+.side_effects/otp
+:blob args 32
+hotp sha1 12345678901234567890 0
+:blob stdout 7
+755224
+
+:int return 0
+
+:test rfc4226_hotp_counter_1
+:command run
+:blob executable 17
+.side_effects/otp
+:blob args 32
+hotp sha1 12345678901234567890 1
+:blob stdout 7
+287082
+
+:int return 0
+
+:test rfc4226_hotp_counter_2
+:command run
+:blob executable 17
+.side_effects/otp
+:blob args 32
+hotp sha1 12345678901234567890 2
+:blob stdout 7
+359152
+
+:int return 0
+
+:test rfc4226_hotp_counter_3
+:command run
+:blob executable 17
+.side_effects/otp
+:blob args 32
+hotp sha1 12345678901234567890 3
+:blob stdout 7
+969429
+
+:int return 0
+
+:test rfc4226_hotp_counter_4
+:command run
+:blob executable 17
+.side_effects/otp
+:blob args 32
+hotp sha1 12345678901234567890 4
+:blob stdout 7
+338314
+
+:int return 0
+
+:test rfc4226_hotp_counter_5
+:command run
+:blob executable 17
+.side_effects/otp
+:blob args 32
+hotp sha1 12345678901234567890 5
+:blob stdout 7
+254676
+
+:int return 0
+
+:test rfc4226_hotp_counter_6
+:command run
+:blob executable 17
+.side_effects/otp
+:blob args 32
+hotp sha1 12345678901234567890 6
+:blob stdout 7
+287922
+
+:int return 0
+
+:test rfc4226_hotp_counter_7
+:command run
+:blob executable 17
+.side_effects/otp
+:blob args 32
+hotp sha1 12345678901234567890 7
+:blob stdout 7
+162583
+
+:int return 0
+
+:test rfc4226_hotp_counter_8
+:command run
+:blob executable 17
+.side_effects/otp
+:blob args 32
+hotp sha1 12345678901234567890 8
+:blob stdout 7
+399871
+
+:int return 0
+
+:test rfc4226_hotp_counter_9
+:command run
+:blob executable 17
+.side_effects/otp
+:blob args 32
+hotp sha1 12345678901234567890 9
+:blob stdout 7
+520489
+
+:int return 0
+
+:test rfc6238_sha1_at_59
+:command run
+:blob executable 17
+.side_effects/otp
+:blob args 33
+totp sha1 12345678901234567890 59
+:blob stdout 9
+94287082
+
+:int return 0
+
+:test rfc6238_sha256_at_59
+:command run
+:blob executable 17
+.side_effects/otp
+:blob args 47
+totp sha256 12345678901234567890123456789012 59
+:blob stdout 9
+46119246
+
+:int return 0
+
+:test rfc6238_sha512_at_59
+:command run
+:blob executable 17
+.side_effects/otp
+:blob args 79
+totp sha512 1234567890123456789012345678901234567890123456789012345678901234 59
+:blob stdout 9
+90693936
+
+:int return 0
+
+:test rfc6238_sha1_at_1111111109
+:command run
+:blob executable 17
+.side_effects/otp
+:blob args 41
+totp sha1 12345678901234567890 1111111109
+:blob stdout 9
+07081804
+
+:int return 0
+
+:test rfc6238_sha256_at_1111111109
+:command run
+:blob executable 17
+.side_effects/otp
+:blob args 55
+totp sha256 12345678901234567890123456789012 1111111109
+:blob stdout 9
+68084774
+
+:int return 0
+
+:test rfc6238_sha512_at_1111111109
+:command run
+:blob executable 17
+.side_effects/otp
+:blob args 87
+totp sha512 1234567890123456789012345678901234567890123456789012345678901234 1111111109
+:blob stdout 9
+25091201
+
+:int return 0
+
+:test rfc6238_sha1_at_1111111111
+:command run
+:blob executable 17
+.side_effects/otp
+:blob args 41
+totp sha1 12345678901234567890 1111111111
+:blob stdout 9
+14050471
+
+:int return 0
+
+:test rfc6238_sha256_at_1111111111
+:command run
+:blob executable 17
+.side_effects/otp
+:blob args 55
+totp sha256 12345678901234567890123456789012 1111111111
+:blob stdout 9
+67062674
+
+:int return 0
+
+:test rfc6238_sha512_at_1111111111
+:command run
+:blob executable 17
+.side_effects/otp
+:blob args 87
+totp sha512 1234567890123456789012345678901234567890123456789012345678901234 1111111111
+:blob stdout 9
+99943326
+
+:int return 0
+
+:test rfc6238_sha1_at_1234567890
+:command run
+:blob executable 17
+.side_effects/otp
+:blob args 41
+totp sha1 12345678901234567890 1234567890
+:blob stdout 9
+89005924
+
+:int return 0
+
+:test rfc6238_sha256_at_1234567890
+:command run
+:blob executable 17
+.side_effects/otp
+:blob args 55
+totp sha256 12345678901234567890123456789012 1234567890
+:blob stdout 9
+91819424
+
+:int return 0
+
+:test rfc6238_sha512_at_1234567890
+:command run
+:blob executable 17
+.side_effects/otp
+:blob args 87
+totp sha512 1234567890123456789012345678901234567890123456789012345678901234 1234567890
+:blob stdout 9
+93441116
+
+:int return 0
+
+:test rfc6238_sha1_at_2000000000
+:command run
+:blob executable 17
+.side_effects/otp
+:blob args 41
+totp sha1 12345678901234567890 2000000000
+:blob stdout 9
+69279037
+
+:int return 0
+
+:test rfc6238_sha256_at_2000000000
+:command run
+:blob executable 17
+.side_effects/otp
+:blob args 55
+totp sha256 12345678901234567890123456789012 2000000000
+:blob stdout 9
+90698825
+
+:int return 0
+
+:test rfc6238_sha512_at_2000000000
+:command run
+:blob executable 17
+.side_effects/otp
+:blob args 87
+totp sha512 1234567890123456789012345678901234567890123456789012345678901234 2000000000
+:blob stdout 9
+38618901
+
+:int return 0
+
+:test rfc6238_sha1_at_20000000000
+:command run
+:blob executable 17
+.side_effects/otp
+:blob args 42
+totp sha1 12345678901234567890 20000000000
+:blob stdout 9
+65353130
+
+:int return 0
+
+:test rfc6238_sha256_at_20000000000
+:command run
+:blob executable 17
+.side_effects/otp
+:blob args 56
+totp sha256 12345678901234567890123456789012 20000000000
+:blob stdout 9
+77737706
+
+:int return 0
+
+:test rfc6238_sha512_at_20000000000
+:command run
+:blob executable 17
+.side_effects/otp
+:blob args 88
+totp sha512 1234567890123456789012345678901234567890123456789012345678901234 20000000000
+:blob stdout 9
+47863826
+
+:int return 0

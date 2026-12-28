@@ -1,0 +1,50 @@
+:version 2
+
+:test missing_key
+:command run
+:blob executable 16
+../../out/strotp
+:blob stdout 0
+
+:blob stderr 53
+ERROR [optly] Not enough values for positional 'key'
+
+:int return 1
+
+:test invalid_digits
+:command run
+:blob executable 16
+../../out/strotp
+:blob args 29
+--digits bad JBSWY3DPEHPK3PXP
+:blob stdout 0
+
+:blob stderr 54
+ERROR [optly] Argument 'digits' is not a number (bad)
+
+:int return 1
+
+:test unknown_algorithm
+:command run
+:blob executable 16
+../../out/strotp
+:blob args 27
+--alg nope JBSWY3DPEHPK3PXP
+:blob stdout 0
+
+:blob stderr 86
+ERROR [strotp] Unknown hashing algorithm nope (choose sha1, sha224, sha384 or sha512)
+
+:int return 255
+
+:test code_goes_to_stdout
+:command run
+:blob executable 16
+../../out/strotp
+:blob args 16
+JBSWY3DPEHPK3PXP
+:blob stdout_contains 5
+totp:
+:blob stderr 0
+
+:int return 0

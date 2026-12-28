@@ -4790,7 +4790,6 @@ int main(int argc, char **argv) {
   bool ok = true;
 
   ok &= build_file(&options, "strotp.c", .flags = (const char *const[]){"-lssl", "-lcrypto", NULL});
-  ok &= build_file(&options, "test.c", .flags = (const char *const[]){"-lssl", "-lcrypto", NULL});
 
   if (ok) {
     /* CHANGEME: add project-specific steps after a successful build. */

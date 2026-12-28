@@ -8,7 +8,11 @@
 #define BASED_IMPLEMENTATION
 #include "./libs/based.h"
 
-#define OPTLY_LOG_BACKEND(level, ...) do { fprintf(stderr, #level ": " __VA_ARGS__); fprintf(stderr, "\n"); } while (0)
+#define LOGCIE_MODULE "strotp"
+#define LOGCIE_DEFAULT_SINK_FORMAT "$L [$M] $m"
+#define LOGCIE_IMPLEMENTATION
+#include "./libs/logcie.h"
+
 #define OPTLY_GEN_HELP_FLAG
 #define OPTLY_GEN_HELP_COMMAND
 #define OPTLY_IMPLEMENTATION
@@ -33,6 +37,7 @@ void version(char *filename) {
 }
 
 int main(int argc, char *argv[]) {
+  logcie_get_default_sink()->writer.data = stderr;
   optly_parse_args(argc, argv, &cmd);
 
   TotpConfig config = default_config;
@@ -45,7 +50,7 @@ int main(int argc, char *argv[]) {
   char *secret = optly_get_positional(&cmd, "key")->values[0];
 
   if (!secret) {
-    fprintf(stderr, "ERROR: No secret passed\n");
+    LOGCIE_ERROR("No secret passed");
     return 1;
   }
 
@@ -59,8 +64,7 @@ int main(int argc, char *argv[]) {
   else if (strcmp(alg, "sha384") == 0) config.hash_alg = HASH_ALG_SHA384;
   else if (strcmp(alg, "sha512") == 0) config.hash_alg = HASH_ALG_SHA512;
   else {
-    printf("ERR: Unknown hashing algorithm %s\n", alg);
-    printf("     Choose on of theese: [sha1, sha224, sha384, sha512]\n");
+    LOGCIE_ERROR("Unknown hashing algorithm %s (choose sha1, sha224, sha384 or sha512)", alg);
     return -1;
   }
 
