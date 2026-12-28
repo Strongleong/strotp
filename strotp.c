@@ -2,16 +2,16 @@
 #include <stdio.h>
 #include <stdlib.h>
 
+#define LOGCIE_MODULE "strotp"
+#define LOGCIE_DEFAULT_SINK_FORMAT "$L [$M] $m"
+#define LOGCIE_IMPLEMENTATION
+#include "./libs/logcie.h"
+
 #define STROTP_IMPLEMENTATION
 #include <strotp.h>
 
 #define BASED_IMPLEMENTATION
 #include "./libs/based.h"
-
-#define LOGCIE_MODULE "strotp"
-#define LOGCIE_DEFAULT_SINK_FORMAT "$L [$M] $m"
-#define LOGCIE_IMPLEMENTATION
-#include "./libs/logcie.h"
 
 #define OPTLY_GEN_HELP_FLAG
 #define OPTLY_GEN_HELP_COMMAND
@@ -37,7 +37,10 @@ void version(char *filename) {
 }
 
 int main(int argc, char *argv[]) {
-  logcie_get_default_sink()->writer.data = stderr;
+  Logcie_Sink *sink = logcie_get_default_sink();
+  sink->writer.data = stderr;
+  sink->filter      = logcie_filter_level_min(LOGCIE_LEVEL_INFO);
+
   optly_parse_args(argc, argv, &cmd);
 
   TotpConfig config = default_config;

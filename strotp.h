@@ -1,6 +1,8 @@
 /*
  * Strotp v1.0.0 - OPT generation library
  *
+ * Include logcie.h before strotp.h to trace calls under the STROTP module.
+ *
  * Usage:
  *   #define STROTP_IMPLEMENTATION
  *   #include "strotp.h"
@@ -66,6 +68,18 @@
 #define STROTP_QUOTE(str)            #str
 #define STROTP_EXPAND_AND_QUOTE(str) STROTP_QUOTE(str)
 #define STROTP_VERSION_STRING        STROTP_EXPAND_AND_QUOTE(STROTP_VERSION_FULL)
+
+#ifndef STROTP_LOG
+  #ifdef LOGCIE
+    #ifdef LOGCIE_VA_LOGS
+      #define STROTP_LOG(level, msg, ...) LOGCIE_LOG_MOD_VA("STROTP", level, msg, __VA_ARGS__)
+    #else
+      #define STROTP_LOG(level, ...) LOGCIE_LOG_MOD("STROTP", level, __VA_ARGS__)
+    #endif
+  #else
+    #define STROTP_LOG(level, ...) ((void)0)
+  #endif
+#endif
 
 # ifdef  __cplusplus
 extern "C" {
@@ -273,6 +287,8 @@ static byte *hmac_get_block_sized_secret(const byte *secret, size_t secret_len, 
 }
 
 byte *hmac(const byte *secret, size_t secret_len, const byte *message, size_t message_len, byte *output, HashAlg hash_alg) {
+  STROTP_LOG(TRACE, "%s()", __func__);
+
   size_t hash_len = hash_get_hash_size(hash_alg);
 
   uint8_t block_size = hash_get_block_size(hash_alg);
@@ -300,6 +316,8 @@ byte *hmac(const byte *secret, size_t secret_len, const byte *message, size_t me
 }
 
 uint32_t hotp(const byte *secret, size_t secret_len, uint64_t counter, size_t digits, HashAlg hash_alg) {
+  STROTP_LOG(TRACE, "%s(digits=%zu)", __func__, digits);
+
   size_t hash_len = hash_get_hash_size(hash_alg);
   byte hmac_hash[hash_len];
 
@@ -320,6 +338,8 @@ uint32_t hotp(const byte *secret, size_t secret_len, uint64_t counter, size_t di
 }
 
 size_t totp_custom(TotpConfig *config) {
+  STROTP_LOG(TRACE, "%s(period=%u, digits=%u)", __func__, (unsigned)config->period, (unsigned)config->digits);
+
   return hotp(
     (const byte *)config->secret,
     strlen(config->secret),
@@ -330,6 +350,8 @@ size_t totp_custom(TotpConfig *config) {
 }
 
 size_t totp(const char *secret) {
+  STROTP_LOG(TRACE, "%s()", __func__);
+
   TotpConfig config = default_config;
   config.secret = secret;
   return totp_custom(&config);

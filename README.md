@@ -19,6 +19,9 @@ cc -o build build.c
 
 The CLI uses [Based](https://github.com/Strongleong/Based) to decode Base32 secrets, [Optly](https://github.com/Strongleong/Optly) to parse arguments and [logcie](https://github.com/Strongleong/logcie) for diagnostics.
 
+Include `logcie.h` before `strotp.h` to trace library calls under the `STROTP` module.
+You can also define `STROTP_LOG(level, ...)` yourself. By default the library logs nothing.
+
 Install the OpenSSL development headers and libraries. Run `./build` to compile the CLI, then `./build test` to run the tests with [Strum](https://github.com/Strongleong/Strum).
 
 ## Note to any developer who want to write they own OTP generator
